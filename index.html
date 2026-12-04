@@ -156,6 +156,7 @@
   .mine-cfs { font-size: 20px; font-weight: 700; line-height: 1.1; }
   .mine-cfs small { font-size: 11px; font-weight: 400; color: #7a8a7a; }
   .mine-status { font-size: 10px; color: #b0c0b0; }
+  .mine-note { font-size: 9px; color: #7a8a7a; }
   /* Stale-data banner */
   .stale-banner { background: #3a1e1e; border: 1px solid #802020; color: #f3b8b8; padding: 9px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 12px; line-height: 1.4; }
   .stale-banner strong { color: #ffd0d0; }
@@ -216,8 +217,8 @@ const STATE_NAMES = { WA: 'Washington', MT: 'Montana', ID: 'Idaho', AZ: 'Arizona
 const GAUGES = [
   // WASHINGTON — Yakima Basin (BOR Hydromet)
   { id: 'EASW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Easton', name: 'Yakima R at Easton', region: 'Yakima Basin', species: ['trout'], cfs: 183, tempC: null, spark30: [197,193,190,200,190,190,186,184,185,186,182,184,262,255,201,195,187,186,186,186,186,186,190,212,211,191,186,186,186,183] },
-  { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum', region: 'Yakima Basin', species: ['trout'], featured: true, cfs: 409, tempC: null, spark30: [383,390,388,389,396,390,392,412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409] },
-  { id: 'YRWW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Horlick', name: 'Yakima R nr Horlick', region: 'Yakima Basin', species: ['trout'], cfs: 713, tempC: null, spark30: [540,554,544,568,574,574,608,657,647,631,623,614,619,797,646,621,603,589,592,579,579,572,639,833,789,733,711,726,725,713] },
+  { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Put-in flow (~1 mi above the Teanaway)', cfs: 409, tempC: null, spark30: [383,390,388,389,396,390,392,412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409] },
+  { id: 'YRWW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Horlick', name: 'Yakima R nr Horlick', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Lower float, below the Teanaway', cfs: 713, tempC: null, spark30: [540,554,544,568,574,574,608,657,647,631,623,614,619,797,646,621,603,589,592,579,579,572,639,833,789,733,711,726,725,713] },
   { id: 'TNAW', source: 'bor', state: 'WA', borLabel: 'Teanaway River at Forks', name: 'Teanaway R at Forks', region: 'Yakima Basin', species: ['trout'], cfs: 183, tempC: null, spark30: [32,33,35,47,57,66,95,145,131,118,116,112,115,109,103,98,91,86,84,78,75,72,142,237,196,175,173,191,193,183] },
   { id: 'RBDW', source: 'bor', state: 'WA', borLabel: 'Yakima River blw Roza Dam', name: 'Yakima R blw Roza Dam', region: 'Yakima Basin', species: ['trout'], cfs: 883, tempC: null, spark30: [697,694,698,686,708,802,711,636,786,769,759,744,736,800,873,772,738,727,727,719,719,715,728,900,984,922,902,903,896,883] },
   // WASHINGTON — Yakima Basin (USGS)
@@ -352,8 +353,11 @@ const FISHABILITY = {
 // Derived from guide/fly-shop flow guidance 2026-06-22; hand-tune freely, the refresh task never touches these.
 const FLOAT = {
   // Yakima mainstem (irrigation float fishery, runs high all summer by design)
-  'YUMW':     { low: 600,  ideal: [900, 2800],  high: 3600,  blown: 5000 },  // Yakima at Cle Elum (upper float, Cle Elum to the Teanaway). Starting guess, hand-tune.
-  'YRWW':     { low: 700,  ideal: [1000, 3500], high: 4500,  blown: 6000 },  // Yakima nr Horlick
+  // Jimbo's float, put-in just above the Teanaway mouth. Set 2026-12-04 from his read: Apr-Jun
+  // (~1,500-3,000 cfs at Cle Elum) ran too fast to fish well; fall/winter base (~400-550) floats fine.
+  // Summer irrigation releases run ~3,500-4,100 until the early-Sept flip-flop drop. Hand-tune as he learns it.
+  'YUMW':     { low: 250,  ideal: [350, 1200],  high: 1500,  blown: 3500 },  // Yakima at Cle Elum = put-in flow
+  'YRWW':     { low: 350,  ideal: [500, 1500],  high: 1800,  blown: 4000 },  // Yakima nr Horlick = below the Teanaway
   'RBDW':     { low: 700,  ideal: [1000, 3500], high: 4500,  blown: 6500 },  // Yakima blw Roza Dam
   'PARW':     { low: 350,  ideal: [500, 2500],  high: 3200,  blown: 5000 },  // Yakima nr Parker (lower, diverted)
   '12484500': { low: 1000, ideal: [1500, 3500], high: 4500,  blown: 6500 },  // Yakima Canyon at Umtanum (guide: ideal float 1500-3500, summer irrigation 4000-6000 float-only)
@@ -417,7 +421,7 @@ function getModes(g) {
   const wade = getStatus(FISHABILITY[g.id], g.cfs);
   const float = FLOAT[g.id] ? getStatus(FLOAT[g.id], g.cfs) : null;
   let best = wade, mode = 'wade';
-  if (float && CLS_RANK[float.cls] < CLS_RANK[wade.cls]) { best = float; mode = 'float'; }
+  if (float && (g.primary === 'float' || CLS_RANK[float.cls] < CLS_RANK[wade.cls])) { best = float; mode = 'float'; }
   return { wade, float, best, mode };
 }
 function getTrend(spark) {
@@ -668,7 +672,8 @@ function renderCard(g, showRegion) {
   let pills = `<span class="fish-pill ${modes.wade.cls}"><span class="mode">Wade</span>${modes.wade.status}</span>`;
   let rangeText;
   if (modes.float) {
-    pills += `<span class="fish-pill ${modes.float.cls}"><span class="mode">Float</span>${modes.float.status}</span>`;
+    const fp = `<span class="fish-pill ${modes.float.cls}"><span class="mode">Float</span>${modes.float.status}</span>`;
+    pills = g.primary === 'float' ? fp + pills : pills + fp;
     rangeText = `Wade ${formatCFS(modes.wade.range.ideal[0])}–${formatCFS(modes.wade.range.ideal[1])} &middot; Float ${formatCFS(modes.float.range.ideal[0])}–${formatCFS(modes.float.range.ideal[1])} cfs`;
   } else {
     rangeText = modes.wade.range ? `Ideal ${formatCFS(modes.wade.range.ideal[0])}–${formatCFS(modes.wade.range.ideal[1])} cfs` : '';
@@ -720,11 +725,14 @@ function renderTopStrip(filtered) {
   // "My water" gauges always show here, whatever the state/species filter.
   const mine = GAUGES.filter(g => g.featured).map(g => {
     const b = getModes(g);
-    const label = b.float ? `Wade ${b.wade.status} · Float ${b.float.status}` : b.wade.status;
+    const label = !b.float ? b.wade.status
+      : (g.primary === 'float' ? `Float ${b.float.status} · wade ${b.wade.status}` : `Wade ${b.wade.status} · Float ${b.float.status}`);
+    const note = g.note ? `<span class="mine-note">${g.note}</span>` : '';
     return `<button type="button" class="mine-chip ${b.best.cls}" onclick="jumpToCard('${g.id}')">
       <span class="mine-name">★ ${g.name}</span>
       <span class="mine-cfs">${formatCFS(g.cfs)} <small>cfs</small></span>
       <span class="mine-status">${label}</span>
+      ${note}
     </button>`;
   }).join('');
   return `<div class="top-strip">
