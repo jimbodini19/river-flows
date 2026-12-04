@@ -217,7 +217,7 @@ const STATE_NAMES = { WA: 'Washington', MT: 'Montana', ID: 'Idaho', AZ: 'Arizona
 const GAUGES = [
   // WASHINGTON — Yakima Basin (BOR Hydromet)
   { id: 'EASW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Easton', name: 'Yakima R at Easton', region: 'Yakima Basin', species: ['trout'], cfs: 183, tempC: null, spark30: [197,193,190,200,190,190,186,184,185,186,182,184,262,255,201,195,187,186,186,186,186,186,190,212,211,191,186,186,186,183] },
-  { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Put-in flow (~1 mi above the Teanaway)', cfs: 409, tempC: null, spark30: [383,390,388,389,396,390,392,412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409] },
+  { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Put-in flow (~1 mi above the Teanaway)', fastSeason: { months: [3, 8], best: [2000, 2500] }, cfs: 409, tempC: null, spark30: [383,390,388,389,396,390,392,412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409] },
   { id: 'YRWW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Horlick', name: 'Yakima R nr Horlick', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Lower float, below the Teanaway', cfs: 713, tempC: null, spark30: [540,554,544,568,574,574,608,657,647,631,623,614,619,797,646,621,603,589,592,579,579,572,639,833,789,733,711,726,725,713] },
   { id: 'TNAW', source: 'bor', state: 'WA', borLabel: 'Teanaway River at Forks', name: 'Teanaway R at Forks', region: 'Yakima Basin', species: ['trout'], cfs: 183, tempC: null, spark30: [32,33,35,47,57,66,95,145,131,118,116,112,115,109,103,98,91,86,84,78,75,72,142,237,196,175,173,191,193,183] },
   { id: 'RBDW', source: 'bor', state: 'WA', borLabel: 'Yakima River blw Roza Dam', name: 'Yakima R blw Roza Dam', region: 'Yakima Basin', species: ['trout'], cfs: 883, tempC: null, spark30: [697,694,698,686,708,802,711,636,786,769,759,744,736,800,873,772,738,727,727,719,719,715,728,900,984,922,902,903,896,883] },
@@ -353,11 +353,12 @@ const FISHABILITY = {
 // Derived from guide/fly-shop flow guidance 2026-06-22; hand-tune freely, the refresh task never touches these.
 const FLOAT = {
   // Yakima mainstem (irrigation float fishery, runs high all summer by design)
-  // Jimbo's float, put-in just above the Teanaway mouth. Set 2026-12-04 from his read: Apr-Jun
-  // (~1,500-3,000 cfs at Cle Elum) ran too fast to fish well; fall/winter base (~400-550) floats fine.
-  // Summer irrigation releases run ~3,500-4,100 until the early-Sept flip-flop drop. Hand-tune as he learns it.
-  'YUMW':     { low: 250,  ideal: [350, 1200],  high: 1500,  blown: 3500 },  // Yakima at Cle Elum = put-in flow
-  'YRWW':     { low: 350,  ideal: [500, 1500],  high: 1800,  blown: 4000 },  // Yakima nr Horlick = below the Teanaway
+  // Jimbo's float, put-in just above the Teanaway mouth. His read (2026-12-04), at the Cle Elum gauge:
+  //   prime = 380-550 (the fall/winter base after the early-Sept flip-flop)
+  //   Mar-Aug floats but runs fast all season; 2,000-2,500 is the best of that fast water.
+  // Horlick numbers are Cle Elum plus the Teanaway (~+150-250 in winter); refine as he logs trips.
+  'YUMW':     { low: 300,  ideal: [380, 550],   high: 2500,  blown: 5000 },  // Yakima at Cle Elum = put-in flow
+  'YRWW':     { low: 450,  ideal: [520, 800],   high: 3000,  blown: 6000 },  // Yakima nr Horlick = below the Teanaway
   'RBDW':     { low: 700,  ideal: [1000, 3500], high: 4500,  blown: 6500 },  // Yakima blw Roza Dam
   'PARW':     { low: 350,  ideal: [500, 2500],  high: 3200,  blown: 5000 },  // Yakima nr Parker (lower, diverted)
   '12484500': { low: 1000, ideal: [1500, 3500], high: 4500,  blown: 6500 },  // Yakima Canyon at Umtanum (guide: ideal float 1500-3500, summer irrigation 4000-6000 float-only)
@@ -462,6 +463,15 @@ function getBrief(g, modes) {
     parts.push('Fishable. Dry-dropper covers your bases. Fish technical water, longer leaders, smaller flies.');
   } else if (fish.cls === 'low') {
     parts.push('Thin water. Fish stacked in deeper runs and tailouts. Small dries, fine tippet, careful approach. Dawn and dusk are your friends.');
+  }
+  // Seasonal note for rivers that only run fast part of the year (Jimbo's Yakima float).
+  if (g.fastSeason && g.cfs != null) {
+    const m = new Date().getMonth() + 1;
+    const [m0, m1] = g.fastSeason.months, [b0, b1] = g.fastSeason.best;
+    if (m >= m0 && m <= m1) {
+      if (g.cfs >= b0 && g.cfs <= b1) parts.push(`Fast-season sweet spot (${b0.toLocaleString()} to ${b1.toLocaleString()}): as good as it gets until fall, still quick water.`);
+      else if (g.cfs > b1) parts.push(`Above the fast-season sweet spot (${b0.toLocaleString()} to ${b1.toLocaleString()}).`);
+    }
   }
   if (tempF != null) {
     if (tempF >= 68) parts.push(`Water is ${tempF.toFixed(0)}°F — ethical concerns for trout. Fish dawn only or skip.`);
