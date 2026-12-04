@@ -218,11 +218,11 @@ const GAUGES = [
   // WASHINGTON — Yakima Basin, upstream to downstream (put-in at Cle Elum, then down)
   { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum (put-in)', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Put-in flow (~1 mi above the Teanaway)', fastSeason: { months: [3, 8], best: [2000, 2500] }, cfs: 409, tempC: null, spark30: [383,390,388,389,396,390,392,412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409] },
   { id: 'YRWW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Horlick', name: 'Yakima R nr Horlick', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Lower float, below the Teanaway', cfs: 713, tempC: null, spark30: [540,554,544,568,574,574,608,657,647,631,623,614,619,797,646,621,603,589,592,579,579,572,639,833,789,733,711,726,725,713] },
-  { id: '12484500', source: 'usgs', state: 'WA', name: 'Yakima R at Umtanum (Canyon)', region: 'Yakima Basin', species: ['trout'], cfs: 903, tempC: null, spark30: [694,687,689,687,692,711,706,724,774,799,777,766,748,745,878,834,774,745,731,735,726,724,718,749,961,1000,936,922,925,917] },
-  { id: 'RBDW', source: 'bor', state: 'WA', borLabel: 'Yakima River blw Roza Dam', name: 'Yakima R blw Roza Dam', region: 'Yakima Basin', species: ['trout'], cfs: 883, tempC: null, spark30: [697,694,698,686,708,802,711,636,786,769,759,744,736,800,873,772,738,727,727,719,719,715,728,900,984,922,902,903,896,883] },
-  { id: '12500450', source: 'usgs', state: 'WA', name: 'Yakima R at Union Gap', region: 'Yakima Basin', species: ['trout'], cfs: 1310, tempC: null, spark30: [1250,1230,1220,1210,1200,1190,1190,1180,1180,1180,1190,1180,1190,1190,1180,1180,1210,1210,1200,1190,1180,1170,1160,1160,1170,1210,1230,1270,1290,1300] },
-  { id: 'PARW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Parker', name: 'Yakima R nr Parker', region: 'Yakima Basin', species: ['trout'], cfs: 1551, tempC: null, spark30: [1086,1079,1081,1075,1107,1186,1208,1182,1335,1296,1263,1240,1238,1245,1379,1303,1237,1196,1182,1170,1156,1149,1169,1580,1770,1622,1570,1590,1608,1551] },
-  { id: '12510500', source: 'usgs', state: 'WA', name: 'Yakima R at Kiona', region: 'Yakima Basin', species: ['trout'], cfs: 2070, tempC: 9.8, spark30: [1660,1630,1610,1580,1570,1550,1530,1600,1700,1650,1700,1750,1710,1670,1640,1650,1800,1740,1610,1610,1590,1560,1530,1520,1540,1870,2170,2100,2030,2030] },
+  { id: '12484500', source: 'usgs', state: 'WA', name: 'Yakima R at Umtanum (Canyon)', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 903, tempC: null, spark30: [694,687,689,687,692,711,706,724,774,799,777,766,748,745,878,834,774,745,731,735,726,724,718,749,961,1000,936,922,925,917] },
+  { id: 'RBDW', source: 'bor', state: 'WA', borLabel: 'Yakima River blw Roza Dam', name: 'Yakima R blw Roza Dam', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 883, tempC: null, spark30: [697,694,698,686,708,802,711,636,786,769,759,744,736,800,873,772,738,727,727,719,719,715,728,900,984,922,902,903,896,883] },
+  { id: '12500450', source: 'usgs', state: 'WA', name: 'Yakima R at Union Gap', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1310, tempC: null, spark30: [1250,1230,1220,1210,1200,1190,1190,1180,1180,1180,1190,1180,1190,1190,1180,1180,1210,1210,1200,1190,1180,1170,1160,1160,1170,1210,1230,1270,1290,1300] },
+  { id: 'PARW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Parker', name: 'Yakima R nr Parker', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1551, tempC: null, spark30: [1086,1079,1081,1075,1107,1186,1208,1182,1335,1296,1263,1240,1238,1245,1379,1303,1237,1196,1182,1170,1156,1149,1169,1580,1770,1622,1570,1590,1608,1551] },
+  { id: '12510500', source: 'usgs', state: 'WA', name: 'Yakima R at Kiona', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 2070, tempC: 9.8, spark30: [1660,1630,1610,1580,1570,1550,1530,1600,1700,1650,1700,1750,1710,1670,1640,1650,1800,1740,1610,1610,1590,1560,1530,1520,1540,1870,2170,2100,2030,2030] },
   // WASHINGTON — Naches Basin
   { id: '12488500', source: 'usgs', state: 'WA', name: 'American R nr Nile', region: 'Naches Basin', species: ['trout'], cfs: 115, tempC: null, spark30: [33,32,33,33,34,40,46,65,110,82,70,65,71,83,72,65,62,58,55,53,51,50,49,95,151,119,104,106,144,126] },
   { id: 'CLFW', source: 'bor', state: 'WA', borLabel: 'Naches River nr. Clf\'Dell', name: 'Naches R nr Cliffdell', region: 'Naches Basin', species: ['trout'], cfs: 322, tempC: null, spark30: [182,182,183,196,209,219,244,299,269,250,242,245,265,250,231,228,222,217,213,209,208,207,291,420,358,321,323,372,345,322] },
@@ -349,13 +349,14 @@ const FLOAT = {
   //   prime = 380-550 (the fall/winter base after the early-Sept flip-flop)
   //   Mar-Aug floats but runs fast all season; 2,000-2,500 is the best of that fast water.
   // Horlick numbers are Cle Elum plus the Teanaway (~+150-250 in winter); refine as he logs trips.
+  // Below Horlick (2026-12-04): ideal = each gauge's own fall-base band, so Ideal matches his Cle Elum 'prime'. Derived, not trip-tuned.
   'YUMW':     { low: 300,  ideal: [380, 550],   high: 2500,  blown: 5000 },  // Yakima at Cle Elum = put-in flow
   'YRWW':     { low: 450,  ideal: [520, 800],   high: 3000,  blown: 6000 },  // Yakima nr Horlick = below the Teanaway
-  'RBDW':     { low: 700,  ideal: [1000, 3500], high: 4500,  blown: 6500 },  // Yakima blw Roza Dam
-  'PARW':     { low: 350,  ideal: [500, 2500],  high: 3200,  blown: 5000 },  // Yakima nr Parker (lower, diverted)
-  '12484500': { low: 1000, ideal: [1500, 3500], high: 4500,  blown: 6500 },  // Yakima Canyon at Umtanum (guide: ideal float 1500-3500, summer irrigation 4000-6000 float-only)
-  '12500450': { low: 1000, ideal: [1500, 3500], high: 4500,  blown: 6500 },  // Yakima at Union Gap
-  '12510500': { low: 1000, ideal: [1500, 3500], high: 4500,  blown: 6500 },  // Yakima at Kiona
+  'RBDW':     { low: 550,  ideal: [700, 1000],  high: 3500,  blown: 7000 },  // Yakima blw Roza Dam (fall base ~720-985)
+  'PARW':     { low: 800,  ideal: [1000, 1600], high: 5500,  blown: 11000 }, // Yakima nr Parker (fall base ~1,000-1,600 after diversions end)
+  '12484500': { low: 550,  ideal: [680, 1000],  high: 3500,  blown: 7000 },  // Yakima Canyon at Umtanum (fall base ~690-1,000)
+  '12500450': { low: 950,  ideal: [1150, 1700], high: 6000,  blown: 12000 }, // Yakima at Union Gap (fall base ~1,160-1,760, includes the Naches)
+  '12510500': { low: 1200, ideal: [1500, 2100], high: 7500,  blown: 15000 }, // Yakima at Kiona (fall base ~1,500-2,200)
   'CLFW':     { low: 250,  ideal: [350, 900],   high: 1200,  blown: 1800 },  // Naches nr Cliffdell
   // NW WA big rivers
   '12134500': { low: 1000, ideal: [1500, 4500], high: 5500,  blown: 8000 },  // Skykomish nr Gold Bar
