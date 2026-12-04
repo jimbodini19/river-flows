@@ -5,8 +5,8 @@ Rebuild index.html in place with fresh gauge, reservoir, and Toccoa data.
 Data sources (fetched directly over HTTPS, no browser needed):
   - USGS NWIS Instantaneous Values (IV)  -> current CFS + water temp C
   - USGS NWIS Daily Values (DV)          -> 30-day daily-flow sparklines
-  - BOR Hydromet yakstats.txt            -> current CFS for the 6 Yakima-basin BOR gauges
-  - BOR Hydromet daily.pl (per station)  -> Cle Elum / Rimrock outflow (QD) + storage (AF)
+  - BOR Hydromet daily.pl (per station)  -> Yakima-basin BOR gauges (QD daily mean: cfs + 30-day sparkline)
+                                           and Cle Elum / Rimrock outflow (QD) + storage (AF)
   - TVA RestApi (Blue Ridge / BRDG1)     -> Toccoa generation schedule + tailwater discharge
 
 Design notes:
@@ -36,7 +36,6 @@ INDEX = os.path.join(HERE, "..", "index.html")
 
 USGS_IV = "https://waterservices.usgs.gov/nwis/iv/"
 USGS_DV = "https://waterservices.usgs.gov/nwis/dv/"
-BOR_URL = "https://www.usbr.gov/pn/hydromet/yakima/yakstats.txt"
 BOR_DAILY = "https://www.usbr.gov/pn-bin/daily.pl"
 TVA_GEN = "https://www.tva.com/RestApi/generation-releases/BRDG1"
 TVA_OBS = "https://www.tva.com/RestApi/observed-data/BRDG1"
@@ -150,38 +149,52 @@ def fetch_usgs_sparklines(site_ids):
     return out
 
 
-# ---------- BOR gauges (yakstats.txt) ----------
+# ---------- BOR gauges (daily.pl per station: QD daily mean flow) ----------
+
+def fetch_bor_station(station):
+    """station = BOR CBTT code (gauge id, e.g. 'YUMW'). Returns
+    {cfs, spark, updated} from the last ~33 days of daily mean flow (QD),
+    or None. The newest day is usually blank until finalized, so the card
+    shows the latest finalized daily mean (normally yesterday)."""
+    today = datetime.now(PT) if PT else datetime.utcnow()
+    start = today - timedelta(days=33)
+    url = (BOR_DAILY + f"?station={station}&format=csv"
+           + f"&year={start.year}&month={start.month}&day={start.day}"
+           + f"&year={today.year}&month={today.month}&day={today.day}"
+           + "&pcode=QD")
+    body = http_get(url)
+    if not body:
+        return None
+    toks = [t for t in re.split(r"\s+", body) if "," in t]
+    vals, last = [], None
+    for t in toks:
+        if not re.match(r"\d{4}-\d{2}-\d{2},", t):
+            continue
+        f = t.split(",")
+        if len(f) > 1 and f[1].strip():
+            try:
+                vals.append(float(f[1]))
+                last = f[0]
+            except Exception:
+                pass
+    if not vals:
+        sys.stderr.write(f"BOR gauge {station}: no QD values\n")
+        return None
+    return {"cfs": round(vals[-1]),
+            "spark": [int(round(v)) for v in vals[-30:]],
+            "updated": last}
+
 
 def fetch_bor(bor_gauges):
-    """borLabel -> cfs from yakstats.txt RIVER FLOWS section. {} if unavailable."""
-    body = http_get(BOR_URL)
+    """gauge id -> {cfs, spark, updated}. Keyed by BOR station code (the gauge id).
+    Replaces the old yakstats.txt label match, which compared only the first 8
+    letters of each label, so every 'Yakima River ...' gauge got the first
+    Yakima line's value (Horlick, Roza, Parker all showed Easton's ~186 cfs)."""
     out = {}
-    if not body or len(body.strip()) == 0:
-        sys.stderr.write("BOR yakstats.txt empty or unavailable; keeping last-known.\n")
-        return out
-    lines = body.splitlines()
-    section = lines
-    for i, ln in enumerate(lines):
-        if "RIVER FLOWS" in ln.upper():
-            section = lines[i + 1:]
-            break
     for g in bor_gauges:
-        label = (g.get("borLabel") or "").strip()
-        if not label:
-            continue
-        key = re.sub(r"[^a-z0-9]", "", label.lower())
-        for ln in section:
-            norm = re.sub(r"[^a-z0-9]", "", ln.lower())
-            if key and key[:8] in norm:
-                nums = re.findall(r"-?\d+(?:\.\d+)?", ln)
-                if nums:
-                    try:
-                        val = float(nums[-1])
-                        if 0 <= val <= 100000:
-                            out[label] = val
-                            break
-                    except Exception:
-                        pass
+        d = fetch_bor_station(g["id"])
+        if d:
+            out[g["id"]] = d
     return out
 
 
@@ -333,10 +346,14 @@ def build_html(html, gauges, usgs_cur, usgs_spark, bor):
                               "spark30: [" + ",".join(str(x) for x in arr) + "]",
                               line, count=1)
         else:  # bor
-            label = g.get("borLabel")
-            if label and label in bor:
+            d = bor.get(gid)
+            if d:
                 line = re.sub(r"cfs:\s*(?:null|-?\d+(?:\.\d+)?)",
-                              "cfs: " + fmt_num(bor[label]), line, count=1)
+                              "cfs: " + fmt_num(d["cfs"]), line, count=1)
+                if d.get("spark"):
+                    line = re.sub(r"spark30:\s*\[[^\]]*\]",
+                                  "spark30: [" + ",".join(str(x) for x in d["spark"]) + "]",
+                                  line, count=1)
         return line
 
     lines = [rewrite_line(ln) for ln in lines]
@@ -445,6 +462,15 @@ def selftest():
     assert "spark30: [1,2,3,4,5]" in out
     other = usgs_ids[1]
     assert re.search(r"id: '" + other + r"'.*cfs: \d", out)
+
+    # BOR gauge rewrite keyed by station id, cfs + sparkline
+    bor_ids = [g["id"] for g in gauges if g["source"] == "bor"]
+    bd = {bor_ids[0]: {"cfs": 4321, "spark": [9, 8, 7], "updated": "2026-12-31"}}
+    outb = build_html(html, gauges, {}, {}, bd)
+    bl = re.search(r"\{ id: '" + bor_ids[0] + r"'.*", outb).group(0)
+    assert "cfs: 4321" in bl and "spark30: [9,8,7]" in bl, bl
+    bl2 = re.search(r"\{ id: '" + bor_ids[1] + r"'.*", outb).group(0)
+    assert "cfs: 4321" not in bl2, "BOR value leaked to another gauge"
 
     # reservoir rewrite
     res = {"CLE": {"outflow": 9999, "outflow30": [7, 8, 9], "storageAF": 111111,

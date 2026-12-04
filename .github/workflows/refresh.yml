@@ -4,9 +4,11 @@ name: Refresh river flows
 # commits the rebuilt index.html. GitHub Pages then serves the update.
 on:
   schedule:
-    # 09:00 UTC = ~2 AM Pacific in summer (PDT) / 1 AM in winter (PST).
-    # Add a second line (e.g. '0 21 * * *') if you want a twice-daily refresh.
-    - cron: '0 9 * * *'
+    # GitHub drops or delays schedules that sit on the top of the hour, so run
+    # off the hour, with a backup a few hours later in case the first is skipped.
+    # 09:17 UTC = ~1:17 AM PST / 2:17 AM PDT; 13:17 UTC = ~5:17 AM PST / 6:17 AM PDT.
+    - cron: '17 9 * * *'
+    - cron: '17 13 * * *'
   workflow_dispatch: {}
 
 permissions:
