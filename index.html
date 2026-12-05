@@ -437,7 +437,8 @@ function getBrief(g, modes) {
   const parts = [];
   if (isPick) parts.push('<span class="pick-star">★ Best pick</span>');
   // headline came from the float profile while wading is off: lead with that
-  if (modes.mode === 'float' && modes.wade && CLS_RANK[modes.wade.cls] > CLS_RANK[fish.cls]) {
+  // only when wading is actually too high (not merely 'Fishable' or 'Low' while the float rating is better)
+  if (modes.mode === 'float' && modes.wade && (modes.wade.cls === 'high' || modes.wade.cls === 'blown') && CLS_RANK[modes.wade.cls] > CLS_RANK[fish.cls]) {
     parts.push('Too high to wade, but in shape to float.');
   }
   if (fish.cls === 'blown') {
