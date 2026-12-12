@@ -166,7 +166,7 @@
 <div class="header">
   <div>
     <h1>River Flows</h1>
-    <div class="meta" id="meta">Updated: December 11, 2026 at 6:34 PM PT</div>
+    <div class="meta" id="meta">Updated: December 11, 2026 at 10:37 PM PT</div>
   </div>
 </div>
 
@@ -218,53 +218,53 @@ const GAUGES = [
   // WASHINGTON — Yakima Basin, upstream to downstream (put-in at Cle Elum, then down)
   { id: 'YUMW', source: 'bor', state: 'WA', borLabel: 'Yakima River at Cle Elum', name: 'Yakima R at Cle Elum (put-in)', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Put-in flow (~1 mi above the Teanaway)', fastSeason: { months: [3, 8], best: [2000, 2500] }, cfs: 557, tempC: null, spark30: [412,417,417,414,410,408,1136,512,407,394,384,383,379,367,381,402,436,464,458,444,448,436,409,408,437,444,432,432,467,557] },
   { id: 'YRWW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Horlick', name: 'Yakima R nr Horlick', region: 'Yakima Basin', species: ['trout'], featured: true, primary: 'float', note: 'Lower float, below the Teanaway', cfs: 1258, tempC: null, spark30: [657,647,631,623,614,619,797,646,621,603,589,592,579,579,572,639,833,789,733,711,726,725,713,689,672,658,644,683,1048,1258] },
-  { id: '12484500', source: 'usgs', state: 'WA', name: 'Yakima R at Umtanum (Canyon)', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1460, tempC: null, spark30: [774,799,777,766,748,745,878,834,774,745,731,735,726,724,718,749,961,1000,936,922,925,917,899,886,848,826,806,803,1100,1380] },
+  { id: '12484500', source: 'usgs', state: 'WA', name: 'Yakima R at Umtanum (Canyon)', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1440, tempC: null, spark30: [774,799,777,766,748,745,878,834,774,745,731,735,726,724,718,749,961,1000,936,922,925,917,899,886,848,826,806,803,1100,1380] },
   { id: 'RBDW', source: 'bor', state: 'WA', borLabel: 'Yakima River blw Roza Dam', name: 'Yakima R blw Roza Dam', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1254, tempC: null, spark30: [636,786,769,759,744,736,800,873,772,738,727,727,719,719,715,728,900,984,922,902,903,896,883,871,837,813,794,783,986,1254] },
   { id: '12500450', source: 'usgs', state: 'WA', name: 'Yakima R at Union Gap', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 1380, tempC: null, spark30: [1180,1180,1190,1180,1190,1190,1180,1180,1210,1210,1200,1190,1180,1170,1160,1160,1170,1210,1230,1270,1290,1300,1310,1320,1320,1320,1310,1310,1300,1330] },
   { id: 'PARW', source: 'bor', state: 'WA', borLabel: 'Yakima River near Parker', name: 'Yakima R nr Parker', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 2066, tempC: null, spark30: [1182,1335,1296,1263,1240,1238,1245,1379,1303,1237,1196,1182,1170,1156,1149,1169,1580,1770,1622,1570,1590,1608,1551,1502,1437,1385,1346,1315,1493,2066] },
-  { id: '12510500', source: 'usgs', state: 'WA', name: 'Yakima R at Kiona', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 2440, tempC: 9.8, spark30: [1700,1650,1700,1750,1710,1670,1640,1650,1800,1740,1610,1610,1590,1560,1530,1520,1540,1870,2170,2100,2030,2030,2050,1990,1920,1850,1780,1750,1660,1770] },
+  { id: '12510500', source: 'usgs', state: 'WA', name: 'Yakima R at Kiona', region: 'Yakima Basin', species: ['trout'], primary: 'float', cfs: 2490, tempC: 9.8, spark30: [1700,1650,1700,1750,1710,1670,1640,1650,1800,1740,1610,1610,1590,1560,1530,1520,1540,1870,2170,2100,2030,2030,2050,1990,1920,1850,1780,1750,1660,1770] },
   // WASHINGTON — Naches Basin
-  { id: '12488500', source: 'usgs', state: 'WA', name: 'American R nr Nile', region: 'Naches Basin', species: ['trout'], cfs: 168, tempC: null, spark30: [110,82,70,65,71,83,72,65,62,58,55,53,51,50,49,95,151,119,104,106,144,126,112,102,94,87,81,82,108,171] },
+  { id: '12488500', source: 'usgs', state: 'WA', name: 'American R nr Nile', region: 'Naches Basin', species: ['trout'], cfs: 163, tempC: null, spark30: [110,82,70,65,71,83,72,65,62,58,55,53,51,50,49,95,151,119,104,106,144,126,112,102,94,87,81,82,108,171] },
   { id: 'CLFW', source: 'bor', state: 'WA', borLabel: 'Naches River nr. Clf\'Dell', name: 'Naches R nr Cliffdell', region: 'Naches Basin', species: ['trout'], cfs: 473, tempC: null, spark30: [299,269,250,242,245,265,250,231,228,222,217,213,209,208,207,291,420,358,321,323,372,345,322,297,284,274,266,273,378,473] },
-  { id: '12492900', source: 'usgs', state: 'WA', name: 'Oak Creek nr Naches', region: 'Naches Basin', species: ['trout'], cfs: 4.43, tempC: 2.9, spark30: [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,5,4,4,4,4,4,3,3,3,4,4] },
+  { id: '12492900', source: 'usgs', state: 'WA', name: 'Oak Creek nr Naches', region: 'Naches Basin', species: ['trout'], cfs: 4.25, tempC: 2.4, spark30: [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,5,4,4,4,4,4,3,3,3,4,4] },
   // WASHINGTON — Skykomish (upstream to downstream)
-  { id: '12131500', source: 'usgs', state: 'WA', name: 'SF Skykomish at Skykomish', region: 'Skykomish', species: ['trout', 'steelhead'], featured: true, note: 'Above your water: Miller R adds flow, so it fishes a bit higher than this', cfs: 2040, tempC: null, spark30: [1080,656,521,541,570,561,470,420,385,357,335,319,303,293,290,1060,1040,727,598,659,1100,846,711,652,589,534,512,1750,2970,3280] },
-  { id: '12134500', source: 'usgs', state: 'WA', name: 'Skykomish R nr Gold Bar', region: 'Skykomish', species: ['trout', 'steelhead'], featured: true, note: 'Sunset Falls down (below the NF at Index)', cfs: 6520, tempC: 4.9, spark30: [4280,2410,1780,1730,1990,2110,1660,1400,1230,1100,1010,933,869,824,817,2870,3630,2370,1870,1930,4850,3440,2580,2230,1930,1690,1570,6380,10900,11400] },
+  { id: '12131500', source: 'usgs', state: 'WA', name: 'SF Skykomish at Skykomish', region: 'Skykomish', species: ['trout', 'steelhead'], featured: true, note: 'Above your water: Miller R adds flow, so it fishes a bit higher than this', cfs: 1920, tempC: null, spark30: [1080,656,521,541,570,561,470,420,385,357,335,319,303,293,290,1060,1040,727,598,659,1100,846,711,652,589,534,512,1750,2970,3280] },
+  { id: '12134500', source: 'usgs', state: 'WA', name: 'Skykomish R nr Gold Bar', region: 'Skykomish', species: ['trout', 'steelhead'], featured: true, note: 'Sunset Falls down (below the NF at Index)', cfs: 5940, tempC: 4.8, spark30: [4280,2410,1780,1730,1990,2110,1660,1400,1230,1100,1010,933,869,824,817,2870,3630,2370,1870,1930,4850,3440,2580,2230,1930,1690,1570,6380,10900,11400] },
   // WASHINGTON — Methow Valley (upstream to downstream)
-  { id: '12448000', source: 'usgs', state: 'WA', name: 'Chewuch R at Winthrop', region: 'Methow Valley', species: ['trout'], cfs: 63.6, tempC: null, spark30: [66,67,67,67,69,73,68,64,64,62,61,62,61,62,64,74,72,65,64,66,66,64,65,64,58,61,62,63,65,64] },
-  { id: '12448500', source: 'usgs', state: 'WA', name: 'Methow R at Winthrop', region: 'Methow Valley', species: ['trout', 'steelhead'], cfs: 200, tempC: null, spark30: [208,209,209,208,210,214,209,203,204,200,200,201,199,202,204,222,215,205,204,208,206,203,206,204,195,198,197,200,202,201] },
-  { id: '12448998', source: 'usgs', state: 'WA', name: 'Twisp R nr Twisp', region: 'Methow Valley', species: ['trout'], cfs: 49.1, tempC: null, spark30: [48,49,48,48,49,49,47,44,47,46,46,47,46,47,48,54,53,48,47,49,48,46,47,47,44,45,45,47,49,48] },
-  { id: '12449500', source: 'usgs', state: 'WA', name: 'Methow R at Twisp', region: 'Methow Valley', species: ['trout', 'steelhead'], cfs: 263, tempC: null, spark30: [265,267,267,265,270,273,267,259,259,258,256,258,254,260,263,283,282,266,261,270,267,262,265,263,252,251,253,256,261,259] },
+  { id: '12448000', source: 'usgs', state: 'WA', name: 'Chewuch R at Winthrop', region: 'Methow Valley', species: ['trout'], cfs: 60.9, tempC: null, spark30: [66,67,67,67,69,73,68,64,64,62,61,62,61,62,64,74,72,65,64,66,66,64,65,64,58,61,62,63,65,64] },
+  { id: '12448500', source: 'usgs', state: 'WA', name: 'Methow R at Winthrop', region: 'Methow Valley', species: ['trout', 'steelhead'], cfs: 197, tempC: null, spark30: [208,209,209,208,210,214,209,203,204,200,200,201,199,202,204,222,215,205,204,208,206,203,206,204,195,198,197,200,202,201] },
+  { id: '12448998', source: 'usgs', state: 'WA', name: 'Twisp R nr Twisp', region: 'Methow Valley', species: ['trout'], cfs: 46.8, tempC: null, spark30: [48,49,48,48,49,49,47,44,47,46,46,47,46,47,48,54,53,48,47,49,48,46,47,47,44,45,45,47,49,48] },
+  { id: '12449500', source: 'usgs', state: 'WA', name: 'Methow R at Twisp', region: 'Methow Valley', species: ['trout', 'steelhead'], cfs: 259, tempC: null, spark30: [265,267,267,265,270,273,267,259,259,258,256,258,254,260,263,283,282,266,261,270,267,262,265,263,252,251,253,256,261,259] },
   // WASHINGTON — Olympic Peninsula
-  { id: '12041200', source: 'usgs', state: 'WA', name: 'Hoh R nr Forks', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 6620, tempC: null, spark30: [10800,6620,5140,4760,6800,4340,3060,2440,2070,1790,1590,1450,1460,2670,9460,17400,7720,4920,3830,4380,5410,3930,3770,3200,2770,2490,2620,5330,8130,12000] },
-  { id: '12043000', source: 'usgs', state: 'WA', name: 'Calawah R nr Forks', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 3610, tempC: 7.8, spark30: [5060,3980,2580,2020,2580,2160,1610,1250,979,792,672,583,565,1030,5430,8920,3500,2260,1720,1500,2000,1760,1650,1420,1190,997,998,2650,4830,7220] },
-  { id: '12043300', source: 'usgs', state: 'WA', name: 'Hoko R nr Sekiu', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 1510, tempC: null, spark30: [3550,2570,1210,702,780,718,524,406,328,266,229,200,206,480,1110,2740,1220,776,552,496,615,515,560,499,418,366,559,1580,2620,3340] },
+  { id: '12041200', source: 'usgs', state: 'WA', name: 'Hoh R nr Forks', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 6170, tempC: null, spark30: [10800,6620,5140,4760,6800,4340,3060,2440,2070,1790,1590,1450,1460,2670,9460,17400,7720,4920,3830,4380,5410,3930,3770,3200,2770,2490,2620,5330,8130,12000] },
+  { id: '12043000', source: 'usgs', state: 'WA', name: 'Calawah R nr Forks', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 3360, tempC: 7.8, spark30: [5060,3980,2580,2020,2580,2160,1610,1250,979,792,672,583,565,1030,5430,8920,3500,2260,1720,1500,2000,1760,1650,1420,1190,997,998,2650,4830,7220] },
+  { id: '12043300', source: 'usgs', state: 'WA', name: 'Hoko R nr Sekiu', region: 'Olympic Peninsula', species: ['steelhead'], cfs: 1370, tempC: null, spark30: [3550,2570,1210,702,780,718,524,406,328,266,229,200,206,480,1110,2740,1220,776,552,496,615,515,560,499,418,366,559,1580,2620,3340] },
   // MONTANA
-  { id: '06043500', source: 'usgs', state: 'MT', name: 'Gallatin R nr Gateway', region: 'Greater Yellowstone', species: ['trout'], cfs: 297, tempC: null, spark30: [345,343,337,347,338,329,339,358,305,347,341,301,319,287,295,299,349,349,287,326,342,330,301,325,322,260,235,282,300,306] },
-  { id: '06041000', source: 'usgs', state: 'MT', name: 'Madison R bl Ennis Lake', region: 'Greater Yellowstone', species: ['trout'], cfs: 1420, tempC: 0.1, spark30: [1160,1160,1160,1160,1160,1160,1160,1260,1330,1230,1230,1190,1160,1210,1250,1250,1220,1200,1200,1220,1250,1290,1330,1360,1350,1370,1400,1410,1410,1410] },
-  { id: '12340500', source: 'usgs', state: 'MT', name: 'Clark Fork at Missoula', region: 'Western Montana', species: ['trout'], cfs: 1510, tempC: 4.6, spark30: [1530,1520,1510,1510,1500,1490,1520,1520,1520,1520,1520,1500,1460,1440,1410,1450,1500,1550,1550,1490,1510,1500,1480,1450,1470,1450,1280,1330,1480,1470] },
+  { id: '06043500', source: 'usgs', state: 'MT', name: 'Gallatin R nr Gateway', region: 'Greater Yellowstone', species: ['trout'], cfs: 301, tempC: null, spark30: [345,343,337,347,338,329,339,358,305,347,341,301,319,287,295,299,349,349,287,326,342,330,301,325,322,260,235,282,300,306] },
+  { id: '06041000', source: 'usgs', state: 'MT', name: 'Madison R bl Ennis Lake', region: 'Greater Yellowstone', species: ['trout'], cfs: 1430, tempC: 0.1, spark30: [1160,1160,1160,1160,1160,1160,1160,1260,1330,1230,1230,1190,1160,1210,1250,1250,1220,1200,1200,1220,1250,1290,1330,1360,1350,1370,1400,1410,1410,1410] },
+  { id: '12340500', source: 'usgs', state: 'MT', name: 'Clark Fork at Missoula', region: 'Western Montana', species: ['trout'], cfs: 1530, tempC: 4.6, spark30: [1530,1520,1510,1510,1500,1490,1520,1520,1520,1520,1520,1500,1460,1440,1410,1450,1500,1550,1550,1490,1510,1500,1480,1450,1470,1450,1280,1330,1480,1470] },
   // IDAHO
-  { id: '12414500', source: 'usgs', state: 'ID', name: 'St Joe R at Calder', region: 'Idaho Panhandle', species: ['trout'], cfs: 865, tempC: null, spark30: [546,445,390,373,380,490,593,535,444,407,400,388,378,354,346,461,938,704,539,487,715,709,558,505,471,438,404,373,555,722] },
+  { id: '12414500', source: 'usgs', state: 'ID', name: 'St Joe R at Calder', region: 'Idaho Panhandle', species: ['trout'], cfs: 827, tempC: null, spark30: [546,445,390,373,380,490,593,535,444,407,400,388,378,354,346,461,938,704,539,487,715,709,558,505,471,438,404,373,555,722] },
   // ARIZONA — Grand Canyon (Colorado below Glen Canyon Dam)
-  { id: '09380000', source: 'usgs', state: 'AZ', name: 'Colorado R at Lees Ferry', region: 'Grand Canyon Tailwater', species: ['trout'], cfs: 8350, tempC: 11.5, spark30: [6820,6820,6780,6800,6790,6810,6840,6840,6830,6820,6820,6860] },
+  { id: '09380000', source: 'usgs', state: 'AZ', name: 'Colorado R at Lees Ferry', region: 'Grand Canyon Tailwater', species: ['trout'], cfs: 7740, tempC: 11.5, spark30: [6820,6820,6780,6800,6790,6810,6840,6840,6830,6820,6820,6860] },
   // ARIZONA — Mogollon Rim
   { id: '09504420', source: 'usgs', state: 'AZ', name: 'Oak Creek nr Sedona', region: 'Mogollon Rim', species: ['trout'], cfs: 52, tempC: 11.7, spark30: [56,53,50,75,123,78,1300,599,188,110,79,61,52,46,42,40,39,38,37,37,36,1680,1110,1090,750,233,129,90,69,59] },
-  { id: '09505800', source: 'usgs', state: 'AZ', name: 'West Clear Creek nr Camp Verde', region: 'Mogollon Rim', species: ['trout'], cfs: 32.2, tempC: 7.2, spark30: [36,35,35,35,35,35,85,670,240,58,32,29,27,26,25,24,24,23,23,22,22,1350,1570,682,797,427,199,98,41,34] },
+  { id: '09505800', source: 'usgs', state: 'AZ', name: 'West Clear Creek nr Camp Verde', region: 'Mogollon Rim', species: ['trout'], cfs: 32.2, tempC: 6.9, spark30: [36,35,35,35,35,35,85,670,240,58,32,29,27,26,25,24,24,23,23,22,22,1350,1570,682,797,427,199,98,41,34] },
   // ARIZONA — White Mountains
   { id: '09490500', source: 'usgs', state: 'AZ', name: 'Black R nr Fort Apache', region: 'White Mountains', species: ['trout'], cfs: 486, tempC: null, spark30: [542,456,399,400,831,713,553,573,576,503,441,432,398,359,320,288,261,239,219,202,7810,2390,1920,1300,972,763,600] },
   // ARIZONA — Lower Salt River (Phoenix area, stocked trout Sep–Apr)
   { id: '09502000', source: 'usgs', state: 'AZ', name: 'Salt R blw Stewart Mountain Dam', region: 'Lower Salt River', species: ['trout'], cfs: 167, tempC: null, spark30: [6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,1580,1810,873,291,844,859,467,248,168] },
   // ARIZONA — Verde Valley
-  { id: '09504950', source: 'usgs', state: 'AZ', name: 'Verde R above Camp Verde (Upper)', region: 'Verde Valley', species: ['trout'], cfs: 283, tempC: 9.9, spark30: [310,287,271,261,267,295,285,1630,582,421,331,283,255,239,228,221,215,212,209,206,203,517,4870,1760,3400,1500,792,517,395,327] },
-  { id: '09506000', source: 'usgs', state: 'AZ', name: 'Verde R nr Camp Verde', region: 'Verde Valley', species: ['trout'], cfs: 289, tempC: null, spark30: [291,269,254,243,234,250,241,1130,763,460,352,292,238,224,214,207,202,198,195,193,1070,5870,2240,4030,1850,891,571,425,345] },
+  { id: '09504950', source: 'usgs', state: 'AZ', name: 'Verde R above Camp Verde (Upper)', region: 'Verde Valley', species: ['trout'], cfs: 277, tempC: 9.8, spark30: [310,287,271,261,267,295,285,1630,582,421,331,283,255,239,228,221,215,212,209,206,203,517,4870,1760,3400,1500,792,517,395,327,290] },
+  { id: '09506000', source: 'usgs', state: 'AZ', name: 'Verde R nr Camp Verde', region: 'Verde Valley', species: ['trout'], cfs: 285, tempC: null, spark30: [291,269,254,243,234,250,241,1130,763,460,352,292,238,224,214,207,202,198,195,193,1070,5870,2240,4030,1850,891,571,425,345] },
   // GEORGIA — Toccoa
-  { id: '03558000', source: 'usgs', state: 'GA', name: 'Toccoa R nr Dial (Upper)', region: 'Toccoa Basin', species: ['trout'], cfs: 322, tempC: null, spark30: [177,185,175,168,165,163,161,159,158,157,156,160,170,159,156,296,252,211,251,716,351,280,248,266,368,564,1310,550,417,369] },
+  { id: '03558000', source: 'usgs', state: 'GA', name: 'Toccoa R nr Dial (Upper)', region: 'Toccoa Basin', species: ['trout'], cfs: 319, tempC: null, spark30: [177,185,175,168,165,163,161,159,158,157,156,160,170,159,156,296,252,211,251,716,351,280,248,266,368,564,1310,550,417,369] },
   // GEORGIA — Chattooga
-  { id: '02176930', source: 'usgs', state: 'GA', name: 'Chattooga R at Burrells Ford', region: 'Chattooga', species: ['trout'], cfs: 151, tempC: 7.3, spark30: [57,57,53,50,49,48,47,46,45,44,44,66,61,51,48,96,87,66,78,304,133,103,89,134,193,664,946,344,239,190,170] },
-  { id: '02177000', source: 'usgs', state: 'GA', name: 'Chattooga R nr Clayton (Hwy 76)', region: 'Chattooga', species: ['trout'], cfs: 471, tempC: null, spark30: [253,247,240,228,217,215,213,210,209,207,206,225,283,258,232,271,400,361,326,810,479,354,304,313,543,640,2720,996,696,575] },
+  { id: '02176930', source: 'usgs', state: 'GA', name: 'Chattooga R at Burrells Ford', region: 'Chattooga', species: ['trout'], cfs: 148, tempC: 6.7, spark30: [57,57,53,50,49,48,47,46,45,44,44,66,61,51,48,96,87,66,78,304,133,103,89,134,193,664,946,344,239,190,170] },
+  { id: '02177000', source: 'usgs', state: 'GA', name: 'Chattooga R nr Clayton (Hwy 76)', region: 'Chattooga', species: ['trout'], cfs: 457, tempC: null, spark30: [253,247,240,228,217,215,213,210,209,207,206,225,283,258,232,271,400,361,326,810,479,354,304,313,543,640,2720,996,696,575] },
   // GEORGIA — Chattahoochee
-  { id: '02331600', source: 'usgs', state: 'GA', name: 'Chattahoochee R nr Cornelia (Upper Hooch)', region: 'Chattahoochee', species: ['trout'], cfs: 448, tempC: null, spark30: [251,255,247,236,238,235,228,223,224,223,220,258,299,256,241,425,413,331,330,1400,599,445,391,425,570,616,2090,864,600,527] },
-  { id: '02334430', source: 'usgs', state: 'GA', name: 'Chattahoochee R at Buford Dam (Tailwater)', region: 'Chattahoochee', species: ['trout'], cfs: 636, tempC: 11.2, spark30: [1060,1060,1040,1060,1070,1010,1020,1030,1040,1050,1090,1080,1090,1040,1260,1060,1050,1050,1080,1050,954,1250,1040,966,915,985,980,1190,958,982] },
+  { id: '02331600', source: 'usgs', state: 'GA', name: 'Chattahoochee R nr Cornelia (Upper Hooch)', region: 'Chattahoochee', species: ['trout'], cfs: 440, tempC: null, spark30: [251,255,247,236,238,235,228,223,224,223,220,258,299,256,241,425,413,331,330,1400,599,445,391,425,570,616,2090,864,600,527] },
+  { id: '02334430', source: 'usgs', state: 'GA', name: 'Chattahoochee R at Buford Dam (Tailwater)', region: 'Chattahoochee', species: ['trout'], cfs: 636, tempC: 11.1, spark30: [1060,1060,1040,1060,1070,1010,1020,1030,1040,1050,1090,1080,1090,1040,1260,1060,1050,1050,1080,1050,954,1250,1040,966,915,985,980,1190,958,982] },
 ];
 // DATA_END
 
@@ -285,15 +285,10 @@ const RESERVOIRS = [
 // TOCCOA_DATA_BEGIN
 // Blue Ridge Dam (TVA) generation schedule for the Toccoa tailwater, scraped from
 // tva.com/environment/lake-levels/blue-ridge. gen >= 1 means a generator is running (water ON, not wadeable).
-const TOCCOA_UPDATED = '12/11 9 PM EST';
-const TOCCOA_DISCHARGE = 1683; // latest observed tailwater discharge, cfs
+const TOCCOA_UPDATED = '12/12 1 AM EST';
+const TOCCOA_DISCHARGE = 146; // latest observed tailwater discharge, cfs
 const TOCCOA_GEN = [
-  { day: '12/11/2026', time: '1 AM - 7 AM EST', gen: 0 },
-  { day: '12/11/2026', time: '7 AM - 10 AM EST', gen: 1 },
-  { day: '12/11/2026', time: '10 AM - 8 PM EST', gen: 0 },
-  { day: '12/11/2026', time: '8 PM - 11 PM EST', gen: 1 },
-  { day: '12/11/2026', time: '11 PM - Midnight EST', gen: 0 },
-  { day: '12/12/2026', time: 'Midnight - 7 AM EST', gen: 0 },
+  { day: '12/12/2026', time: '1 AM - 7 AM EST', gen: 0 },
   { day: '12/12/2026', time: '7 AM - Noon EST', gen: 1 },
   { day: '12/12/2026', time: 'Noon - 7 PM EST', gen: 0 },
   { day: '12/12/2026', time: '7 PM - 11 PM EST', gen: 1 },
