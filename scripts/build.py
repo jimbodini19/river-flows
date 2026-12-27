@@ -40,6 +40,10 @@ BOR_DAILY = "https://www.usbr.gov/pn-bin/daily.pl"
 TVA_GEN = "https://www.tva.com/RestApi/generation-releases/BRDG1"
 TVA_OBS = "https://www.tva.com/RestApi/observed-data/BRDG1"
 
+# USGS sends this number when a gauge has no reading (ice, equipment trouble).
+# Only this exact value means "missing": real flows can be negative on tidal gauges.
+USGS_NO_DATA = -999999
+
 UA = {"User-Agent": "river-flows-refresh/1.0 (+https://jimbodini19.github.io/river-flows/)"}
 TVA_HEADERS = dict(UA)
 TVA_HEADERS["X-Requested-With"] = "XMLHttpRequest"
@@ -88,7 +92,8 @@ def chunk(lst, n):
 
 
 def fetch_usgs_current(site_ids):
-    """siteCode -> {cfs: float|None, temp: float|None}. Last value per parameter."""
+    """siteCode -> {cfs: float|None, temp: float|None}. Last real value per parameter;
+    None when the gauge reported only USGS_NO_DATA, so the card shows "No data"."""
     out = {}
     for grp in chunk(site_ids, 8):
         url = (USGS_IV + "?sites=" + ",".join(grp)
@@ -107,15 +112,21 @@ def fetch_usgs_current(site_ids):
             vals = ts["values"][0]["value"] if ts.get("values") else []
             if not vals:
                 continue
-            try:
-                last = float(vals[-1]["value"])
-            except Exception:
+            nums = []
+            for v in vals:
+                try:
+                    nums.append(float(v["value"]))
+                except Exception:
+                    pass
+            if not nums:
                 continue
-            rec = out.setdefault(site, {})
-            if pc == "00060":
-                rec["cfs"] = last
-            elif pc == "00010":
-                rec["temp"] = last
+            real = [n for n in nums if n != USGS_NO_DATA]
+            last = real[-1] if real else None
+            key = {"00060": "cfs", "00010": "temp"}.get(pc)
+            if key:
+                rec = out.setdefault(site, {})
+                if last is not None or key not in rec:
+                    rec[key] = last
     return out
 
 
@@ -141,9 +152,11 @@ def fetch_usgs_sparklines(site_ids):
         arr = []
         for v in vals:
             try:
-                arr.append(int(round(float(v["value"]))))
+                n = float(v["value"])
             except Exception:
-                pass
+                continue
+            if n != USGS_NO_DATA:
+                arr.append(int(round(n)))
         if len(arr) >= 3:
             out[site] = arr
     return out
@@ -314,10 +327,25 @@ def fetch_toccoa():
 
 def fmt_num(v):
     if v is None:
-        return None
+        return "null"
     if abs(v - round(v)) < 1e-9:
         return str(int(round(v)))
     return ("%.2f" % v).rstrip("0").rstrip(".")
+
+
+def scrub_no_data(line):
+    """Clear USGS_NO_DATA values already saved on a gauge line, for when a gauge
+    drops out of the feed and nothing fresh overwrites them."""
+    nd = re.escape(str(USGS_NO_DATA))
+    line = re.sub(r"\b(cfs|tempC):\s*" + nd + r"(?![\d.])", r"\1: null", line)
+
+    def clean(m):
+        vals = [x.strip() for x in m.group(1).split(",") if x.strip()]
+        return "spark30: [" + ",".join(x for x in vals if x != str(USGS_NO_DATA)) + "]"
+
+    if str(USGS_NO_DATA) in line:
+        line = re.sub(r"spark30:\s*\[([^\]]*)\]", clean, line, count=1)
+    return line
 
 
 def build_html(html, gauges, usgs_cur, usgs_spark, bor):
@@ -345,6 +373,7 @@ def build_html(html, gauges, usgs_cur, usgs_spark, bor):
                 line = re.sub(r"spark30:\s*\[[^\]]*\]",
                               "spark30: [" + ",".join(str(x) for x in arr) + "]",
                               line, count=1)
+            line = scrub_no_data(line)
         else:  # bor
             d = bor.get(gid)
             if d:
@@ -462,6 +491,35 @@ def selftest():
     assert "spark30: [1,2,3,4,5]" in out
     other = usgs_ids[1]
     assert re.search(r"id: '" + other + r"'.*cfs: \d", out)
+
+    # USGS no-data: parsed as missing, falls back to the last real reading, never saved
+    def ts(site, pc, vals):
+        return {"sourceInfo": {"siteCode": [{"value": site}]},
+                "variable": {"variableCode": [{"value": pc}]},
+                "values": [{"value": [{"value": v} for v in vals]}]}
+
+    nd = str(USGS_NO_DATA)
+    a, b = usgs_ids[0], usgs_ids[1]
+    fake = json.dumps({"value": {"timeSeries": [
+        ts(a, "00060", [nd, nd]), ts(a, "00010", [nd]),
+        ts(b, "00060", ["55", nd])]}})
+    fake_dv = json.dumps({"value": {"timeSeries": [ts(a, "00060", ["7", nd, "8", "9", nd])]}})
+    real_get = globals()["http_get"]
+    try:
+        globals()["http_get"] = lambda *_a, **_k: fake
+        c = fetch_usgs_current([a, b])
+        globals()["http_get"] = lambda *_a, **_k: fake_dv
+        sp = fetch_usgs_sparklines([a, b])
+    finally:
+        globals()["http_get"] = real_get
+    assert c == {a: {"cfs": None, "temp": None}, b: {"cfs": 55.0}}, c
+    assert sp == {a: [7, 8, 9]}, sp
+    ln = re.search(r"\{ id: '" + a + r"'.*", build_html(html, gauges, c, sp, {})).group(0)
+    assert "cfs: null" in ln and "tempC: null" in ln and "spark30: [7,8,9]" in ln, ln
+    # already saved, and the gauge returns nothing new
+    old = "{ id: '%s', cfs: -999999, tempC: -999999, spark30: [4,5,-999999,6] }" % a
+    assert build_html(old, gauges, {}, {}, {}) == \
+        "{ id: '%s', cfs: null, tempC: null, spark30: [4,5,6] }" % a
 
     # BOR gauge rewrite keyed by station id, cfs + sparkline
     bor_ids = [g["id"] for g in gauges if g["source"] == "bor"]
